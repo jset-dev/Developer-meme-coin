@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Crypto Dashboard</title>
+
+<style>
+body {
+    background: #0f172a;
+    color: white;
+    font-family: Arial;
+    text-align: center;
+}
+
+.container {
+    margin-top: 30px;
+}
+
+.card {
+    background: #1e293b;
+    margin: 20px auto;
+    padding: 20px;
+    border-radius: 10px;
+    width: 300px;
+}
+
+input {
+    width: 80%;
+    padding: 10px;
+    margin: 5px;
+    border-radius: 5px;
+    border: none;
+}
+
+button {
+    padding: 10px 20px;
+    margin: 5px;
+    background: #22c55e;
+    border: none;
+    color: white;
+    cursor: pointer;
+    border-radius: 5px;
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+    <h1>Crypto Dashboard</h1>
+
+    <div class="card">
+        <h2>Saldo</h2>
+        <p id="saldo">$5000</p>
+        <button onclick="deposit()">Deposit</button>
+        <button onclick="withdraw()">Withdraw</button>
+    </div>
+
+    <div class="card">
+        <h2>Create Coin</h2>
+        <input type="text" id="coinName" placeholder="Nama Coin">
+        <input type="text" id="coinSymbol" placeholder="Symbol">
+        <input type="number" id="coinSupply" placeholder="Total Supply">
+        <button onclick="createCoin()">Buat Coin</button>
+    </div>
+
+    <div class="card">
+        <h3>Daftar Coin</h3>
+        <ul id="coinList"></ul>
+    </div>
+
+    <div class="card">
+        <h3>Riwayat</h3>
+        <ul id="history"></ul>
+    </div>
+
+</div>
+
+<script>
+let saldo = 5000;
+
+function deposit() {
+    saldo += 100;
+    update("Deposit +100");
+}
+
+function withdraw() {
+    saldo -= 100;
+    update("Withdraw -100");
+}
+
+function update(text) {
+    document.getElementById("saldo").innerText = "$" + saldo;
+
+    let li = document.createElement("li");
+    li.innerText = text;
+    document.getElementById("history").appendChild(li);
+}
+
+function createCoin() {
+    let name = document.getElementById("coinName").value;
+    let symbol = document.getElementById("coinSymbol").value;
+    let supply = document.getElementById("coinSupply").value;
+
+    if(name && symbol && supply) {
+        let li = document.createElement("li");
+        li.innerText = name + " (" + symbol.toUpperCase() + ") - Supply: " + supply;
+
+        document.getElementById("coinList").appendChild(li);
+        update("Buat Coin: " + symbol.toUpperCase());
+
+        document.getElementById("coinName").value = "";
+        document.getElementById("coinSymbol").value = "";
+        document.getElementById("coinSupply").value = "";
+    } else {
+        alert("Isi semua!");
+    }
+}
+</script>
+
+</body>
+</html>
